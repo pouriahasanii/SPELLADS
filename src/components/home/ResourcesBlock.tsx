@@ -1,4 +1,5 @@
 import { DotGlobe } from '@/components/three/lazy';
+import { BidiText } from '@/components/ui/BidiText';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Counter } from '@/components/ui/Counter';
 import { Reveal } from '@/components/ui/Reveal';
@@ -10,7 +11,7 @@ export function ResourcesBlock() {
       <div className='container-page grid gap-8 lg:grid-cols-2'>
         <Reveal className='rounded-3xl border border-line bg-elevated p-8 md:p-12'>
           <p className='text-sm font-semibold text-accent'>
-            منابع افزوده (Augmented Resources)
+            <BidiText>منابع افزوده (Augmented Resources)</BidiText>
           </p>
           <h2 id='resources-title' className='mt-3 text-2xl font-extrabold md:text-4xl'>
             سیستم‌های هوشمندی که خودکار می‌کنند. استعدادهای استثنایی که ارتقا می‌دهند.
@@ -29,10 +30,15 @@ export function ResourcesBlock() {
           delay={120}
           className='relative overflow-hidden rounded-3xl border border-line bg-elevated p-8 md:p-12'
         >
-          <DotGlobe className='pointer-events-none absolute -start-24 -bottom-24 aspect-square w-72 opacity-60' />
+          <div
+            aria-hidden='true'
+            className='pointer-events-none absolute -start-24 -bottom-24 w-72 opacity-60'
+          >
+            <DotGlobe className='aspect-square w-full' />
+          </div>
           <div className='relative'>
             <p className='text-sm font-semibold text-accent'>
-              یکپارچه‌سازی هوش مصنوعی (AI Integrations)
+              <BidiText>یکپارچه‌سازی هوش مصنوعی (AI Integrations)</BidiText>
             </p>
             <h2 className='mt-3 text-2xl font-extrabold md:text-4xl'>
               یکپارچه‌سازی‌های هوش مصنوعی که شیوهٔ کار صنایع را متحول می‌کند.

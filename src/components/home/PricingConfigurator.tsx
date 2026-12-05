@@ -1,6 +1,7 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { BidiText } from '@/components/ui/BidiText';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { siteConfig } from '@/config/site';
 import { useAnimatedNumber } from '@/hooks/useAnimatedNumber';
@@ -35,11 +36,26 @@ export function PricingConfigurator() {
     animations: 0,
     onboarding: false,
   });
+  const [announcement, setAnnouncement] = useState('');
+  const mounted = useRef(false);
   const { basePrice, includedFeatures, screens, animations, onboarding } = pricingConfig;
 
   const total = calculateTotal(selection);
   const shown = useAnimatedNumber(total);
   const extraScreens = selection.screenBlocks * screens.blockSize;
+
+  // اعلام مبلغ نهایی به صفحه‌خوان (با تأخیر کوتاه تا مقادیر میانیِ انیمیشن خوانده نشوند)
+  useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
+    const timer = window.setTimeout(
+      () => setAnnouncement(`جمع تقریبی ${formatUsd(total)}`),
+      400,
+    );
+    return () => window.clearTimeout(timer);
+  }, [total]);
 
   const summary = [
     `پکیج پایه: ${formatUsd(basePrice)}`,
@@ -63,7 +79,9 @@ export function PricingConfigurator() {
           {includedFeatures.map((feature) => (
             <li key={feature} className='flex gap-2 text-sm text-soft'>
               <CheckIcon />
-              <span>{feature}</span>
+              <span>
+                <BidiText>{feature}</BidiText>
+              </span>
             </li>
           ))}
         </ul>
@@ -121,7 +139,7 @@ export function PricingConfigurator() {
             className='flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-line p-4'
           >
             <span className='font-semibold'>
-              آنبوردینگ (On-boarding) — {formatUsd(onboarding.price)}
+              <BidiText>آنبوردینگ (On-boarding)</BidiText> — {formatUsd(onboarding.price)}
             </span>
             <input
               id={`${id}-onboarding`}
@@ -138,16 +156,14 @@ export function PricingConfigurator() {
       </div>
 
       <aside className='h-fit rounded-3xl border border-accent/40 bg-elevated p-8 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]'>
-        <p className='text-sm text-muted'>پکیج شما (Package)</p>
-        <p
-          aria-hidden='true'
-          dir='ltr'
-          className='ltr-isolate mt-2 text-start text-5xl font-extrabold tabular-nums'
-        >
+        <p className='text-sm text-muted'>
+          <BidiText>پکیج شما (Package)</BidiText>
+        </p>
+        <p dir='ltr' className='ltr-isolate mt-2 text-start text-5xl font-extrabold tabular-nums'>
           {formatUsd(shown)}
         </p>
-        <p className='sr-only' role='status'>
-          جمع تقریبی {formatUsd(total)}
+        <p className='sr-only' aria-live='polite' aria-atomic='true'>
+          {announcement}
         </p>
         <p className='mt-4 text-sm text-soft'>
           قیمت نهایی پس از بررسی جزئیات پروژه تأیید می‌شود.

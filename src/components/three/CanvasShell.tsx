@@ -27,13 +27,17 @@ type Props = {
 /**
  * پوشش مشترک صحنه‌های WebGL: تشخیص پشتیبانی، fallback،
  * توقف رندر خارج از viewport، سقف DPR برابر ۲ و مدیریت context loss.
+ *
+ * نکته: این کامپوننت خودش position: relative دارد؛ برای قرار دادن absolute
+ * آن را داخل یک wrapper بگذارید (به ResourcesBlock نگاه کنید).
+ * cameraZ پیش‌فرض ۶ است تا کره‌ای با شعاع ۱٫۶ همراه با rim glow کامل داخل کادر جا شود.
  */
 export function CanvasShell({
   children,
   fallback,
   label,
   className = '',
-  cameraZ = 4.2,
+  cameraZ = 6,
   fov = 40,
 }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);

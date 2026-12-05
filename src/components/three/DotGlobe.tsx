@@ -64,7 +64,7 @@ export function DotGlobe({ className = '', color = '#ff5a1f', count = 3000 }: Pr
     <CanvasShell
       className={className}
       label='کرهٔ نقطه‌ای متحرک'
-      cameraZ={4.6}
+      cameraZ={6.2}
       fallback={
         <div
           aria-hidden='true'

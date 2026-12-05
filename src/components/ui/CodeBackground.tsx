@@ -6,6 +6,7 @@ import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 /**
  * پس‌زمینهٔ کد در حال تایپ. همیشه dir=ltr؛ با خروج از viewport متوقف می‌شود؛
  * به‌جای رندر React مستقیماً textContent را تغییر می‌دهد تا مصرف CPU کم بماند.
+ * از زیر هدر ثابت (--header-h) شروع می‌شود تا با دکمه‌های هدر هم‌پوشانی نداشته باشد.
  */
 export function CodeBackground({ code }: { code: string }) {
   const preRef = useRef<HTMLPreElement>(null);
@@ -44,7 +45,7 @@ export function CodeBackground({ code }: { code: string }) {
       ref={preRef}
       dir='ltr'
       aria-hidden='true'
-      className='pointer-events-none absolute inset-0 overflow-hidden p-8 font-mono text-xs leading-6 text-white/10 select-none [mask-image:linear-gradient(to_bottom,black,transparent_85%)]'
+      className='pointer-events-none absolute inset-x-0 bottom-0 top-(--header-h) overflow-hidden p-8 font-mono text-xs leading-6 text-white/10 select-none [mask-image:linear-gradient(to_bottom,black,transparent_85%)]'
     />
   );
 }

@@ -1,4 +1,5 @@
 import { ArrowIcon } from '@/components/ui/ArrowIcon';
+import { BidiText } from '@/components/ui/BidiText';
 import { Reveal } from '@/components/ui/Reveal';
 import { siteConfig } from '@/config/site';
 import { aboutParagraphs, workflow } from '@/data/home';
@@ -18,7 +19,9 @@ function Track({
 }) {
   return (
     <div className='rounded-2xl border border-line bg-elevated p-6'>
-      <h3 className='text-lg font-bold'>{title}</h3>
+      <h3 className='text-lg font-bold'>
+        <BidiText>{title}</BidiText>
+      </h3>
       <div className='mt-5 flex h-3 overflow-hidden rounded-full bg-white/5'>
         {values.map((value, i) => (
           <div

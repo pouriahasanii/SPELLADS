@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { BidiText } from '@/components/ui/BidiText';
 
 type Props = {
   title: string;
@@ -18,9 +19,13 @@ export function PageShell({ title, eyebrow, description, phase, id, children }: 
       {eyebrow ? (
         <p className='mb-4 text-sm font-semibold text-accent'>{eyebrow}</p>
       ) : null}
-      <h1 className='text-4xl font-extrabold md:text-6xl'>{title}</h1>
+      <h1 className='text-4xl font-extrabold md:text-6xl'>
+        <BidiText>{title}</BidiText>
+      </h1>
       {description ? (
-        <p className='mt-6 max-w-2xl text-lg text-soft'>{description}</p>
+        <p className='mt-6 max-w-2xl text-lg text-soft'>
+          <BidiText>{description}</BidiText>
+        </p>
       ) : null}
       {phase ? (
         <p className='mt-10 inline-flex rounded-full border border-line px-4 py-2 text-sm text-muted'>

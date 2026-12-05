@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
+import { BidiText } from '@/components/ui/BidiText';
 import { siteConfig } from '@/config/site';
 import type { IntelligenceTab } from '@/data/home';
 
@@ -17,7 +18,9 @@ function TabContent({ tab }: { tab: IntelligenceTab }) {
       <ul className='mt-6 grid gap-4 sm:grid-cols-2'>
         {tab.features.map((feature) => (
           <li key={feature.title} className='rounded-xl border border-line bg-white/[0.02] p-4'>
-            <p className='font-semibold'>{feature.title}</p>
+            <p className='font-semibold'>
+              <BidiText>{feature.title}</BidiText>
+            </p>
             <p className='mt-1 text-sm text-soft'>{feature.body}</p>
           </li>
         ))}
