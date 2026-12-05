@@ -1,11 +1,15 @@
+const email = 'hello@spellads.com'; // TODO(brand): دامنه و ایمیل نهایی SPELLADS را تأیید کنید
+
 export const siteConfig = {
-  name: 'METASENSE',
+  name: 'SPELLADS',
   tagline: 'ما برای آینده می‌سازیم',
   description:
     'ما به شما کمک می‌کنیم برای آینده بسازید؛ توسعه‌ی نرم‌افزار، یکپارچه‌سازی هوش مصنوعی و منابع افزوده.',
-  email: 'hello@metasense.dev',
-  address: 'FF34, Town Residency, Peshawar, Pakistan',
-  bookCallUrl: 'https://www.thebigdesignproject.com/',
+  email,
+  // TODO(brand): آدرس فیزیکی نهایی SPELLADS؛ تا زمان تأیید، در فوتر نمایش داده نمی‌شود
+  address: '' as string,
+  // TODO(brand): لینک رزرو جلسهٔ نهایی (مثلاً Calendly) جایگزین mailto شود
+  bookCallUrl: `mailto:${email}?subject=${encodeURIComponent('درخواست رزرو جلسه مشاوره')}`,
   bookCallLabel: 'رزرو جلسه',
 } as const;
 
@@ -55,7 +59,7 @@ export const quickLinks: readonly LinkItem[] = [
   { label: 'منابع افزوده', href: '/augmented-resources' },
   { label: 'یکپارچه‌سازی هوش مصنوعی', href: '/ai-integrations' },
   { label: 'درباره ما', href: '/about' },
-  { label: 'تماس با ما', href: `mailto:${siteConfig.email}` },
+  { label: 'تماس با ما', href: `mailto:${email}` },
 ];
 
 export const legalLinks: readonly LinkItem[] = [
@@ -63,5 +67,5 @@ export const legalLinks: readonly LinkItem[] = [
   { label: 'قوانین و مقررات', href: '/terms-and-conditions' },
 ];
 
-/** TODO(phase-0): لینک‌های شبکه‌های اجتماعی از سایت مبدأ استخراج و اینجا اضافه شود. */
+/** TODO(brand): لینک‌های رسمی شبکه‌های اجتماعی SPELLADS پس از تأیید اینجا اضافه شود. */
 export const socialLinks: readonly LinkItem[] = [];

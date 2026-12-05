@@ -45,13 +45,13 @@ export function ButtonLink({
   );
 
   if (external) {
+    const isWeb = /^https?:/.test(href);
     return (
       <a
         href={href}
-        target='_blank'
-        rel='noopener noreferrer'
         className={classes}
         onClick={onClick}
+        {...(isWeb ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
         {content}
       </a>

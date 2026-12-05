@@ -73,9 +73,11 @@ export function Footer() {
           </p>
           <p className='mt-4 max-w-sm text-sm text-soft'>{siteConfig.description}</p>
           <address className='mt-6 flex flex-col gap-2 text-sm not-italic text-soft'>
-            <span dir='ltr' className='text-start'>
-              {siteConfig.address}
-            </span>
+            {siteConfig.address ? (
+              <span dir='ltr' className='text-start'>
+                {siteConfig.address}
+              </span>
+            ) : null}
             <a
               href={`mailto:${siteConfig.email}`}
               dir='ltr'
@@ -97,7 +99,7 @@ export function Footer() {
 
       <div className='border-t border-line'>
         <p className='container-page py-6 text-sm text-muted'>
-          © {year} <span dir='ltr'>Metasense</span>. تمامی حقوق محفوظ است.
+          © {year} <span dir='ltr'>{siteConfig.name}</span>. تمامی حقوق محفوظ است.
         </p>
       </div>
     </footer>
