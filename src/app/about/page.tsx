@@ -47,7 +47,7 @@ export default function AboutPage() {
             {principles.map((principle, index) => (
               <Reveal key={principle.id} delay={index * 120} className='h-full'>
                 <article className='h-full rounded-3xl border border-line bg-elevated p-8 md:p-10'>
-                  <h3 dir='ltr' className='ltr-isolate text-start text-2xl font-extrabold'>
+                  <h3 dir='ltr' className='ltr-isolate text-right text-2xl font-extrabold'>
                     {principle.motto}
                   </h3>
                   <p className='mt-2 text-sm font-semibold text-accent'>{principle.translation}</p>

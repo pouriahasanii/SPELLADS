@@ -16,7 +16,7 @@ export function TeamCard({ member, index }: { member: TeamMember; index: number 
         >
           {initials}
         </span>
-        <h3 dir='ltr' className='ltr-isolate mt-5 text-start text-xl font-bold'>
+        <h3 dir='ltr' className='ltr-isolate mt-5 text-right text-xl font-bold'>
           {member.name}
         </h3>
         <p className='mt-1 text-sm font-semibold text-accent'>{member.role}</p>

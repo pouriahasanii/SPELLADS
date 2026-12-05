@@ -37,16 +37,16 @@ export function CaseStudyGrid({ items, categories }: Props) {
         })}
       </div>
 
-      <p className='sr-only' aria-live='polite'>
-        {visible.length} نمونه‌کار نمایش داده می‌شود
+      <p role='status' aria-live='polite' aria-atomic='true' className='mt-6 text-sm text-muted'>
+        نمایش {visible.length} از {items.length} نمونه‌کار
       </p>
 
-      <ul key={active} className='panel-in mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
+      <ul key={active} className='panel-in mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3'>
         {visible.map((item) => (
           <li key={item.id}>
             <article className='flex h-full flex-col rounded-3xl border border-line bg-elevated p-8 transition-colors duration-300 hover:border-accent/50'>
               <p className='text-xs font-semibold text-accent'>{labelOf(item.category)}</p>
-              <h3 dir='ltr' className='ltr-isolate mt-2 text-start text-2xl font-bold'>
+              <h3 dir='ltr' className='ltr-isolate mt-2 text-right text-2xl font-bold'>
                 {item.title}
               </h3>
               <p className='mt-3 flex-1 text-sm text-soft'>{item.summary}</p>

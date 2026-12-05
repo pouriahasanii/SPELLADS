@@ -11,7 +11,7 @@ type Props = {
   duration?: number;
 };
 
-/** شمارنده: IntersectionObserver + requestAnimationFrame با easing؛ عدد و نمادها همیشه LTR. */
+/** شمارنده: IntersectionObserver + requestAnimationFrame با easing؛ عدد و نمادها همیشه LTR اما سمت راست هم‌تراز با برچسب فارسی. */
 export function Counter({ to, label, suffix = '', duration = 1800 }: Props) {
   const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.4 });
   const reduced = usePrefersReducedMotion();
@@ -40,7 +40,7 @@ export function Counter({ to, label, suffix = '', duration = 1800 }: Props) {
     <div ref={ref}>
       <p
         dir='ltr'
-        className='ltr-isolate text-start text-4xl font-extrabold tabular-nums md:text-5xl'
+        className='ltr-isolate text-right text-4xl font-extrabold tabular-nums md:text-5xl'
       >
         {shown}
         {suffix}

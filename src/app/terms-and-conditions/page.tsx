@@ -1,15 +1,19 @@
 import type { Metadata } from 'next';
+import { LegalDocument } from '@/components/legal/LegalDocument';
 import { PageShell } from '@/components/ui/PageShell';
+import { siteConfig } from '@/config/site';
+import { termsAndConditions } from '@/data/legal';
 
-export const metadata: Metadata = { title: 'قوانین و مقررات' };
+export const metadata: Metadata = { title: 'شرایط و ضوابط' };
 
 export default function TermsAndConditionsPage() {
   return (
     <PageShell
       eyebrow='Legal'
-      title='قوانین و مقررات'
-      description='متن کامل قوانین و مقررات پس از استخراج در فاز ۰ در اینجا قرار می‌گیرد.'
-      phase='پیاده‌سازی در فاز ۳ (T3.5)'
-    />
+      title='شرایط و ضوابط (Terms & Conditions)'
+      description='قواعد استفاده از وب‌سایت و خدمات ما.'
+    >
+      <LegalDocument doc={termsAndConditions} contactEmail={siteConfig.email} />
+    </PageShell>
   );
 }
