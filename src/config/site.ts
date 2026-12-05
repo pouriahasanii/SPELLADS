@@ -2,6 +2,8 @@ const email = 'hello@spellads.com'; // TODO(brand): دامنه و ایمیل ن�
 
 export const siteConfig = {
   name: 'SPELLADS',
+  // TODO(phase-0): دامنهٔ موقت؛ پس از تأیید دامنهٔ نهایی (یا آدرس استقرار) جایگزین شود. برای metadataBase، sitemap و robots استفاده می‌شود.
+  url: 'https://spellads.com',
   tagline: 'ما برای آینده می‌سازیم',
   description:
     'ما به شما کمک می‌کنیم برای آینده بسازید؛ توسعه‌ی نرم‌افزار، یکپارچه‌سازی هوش مصنوعی و منابع افزوده.',

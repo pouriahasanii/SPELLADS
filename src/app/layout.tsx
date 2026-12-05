@@ -16,12 +16,30 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
+const defaultTitle = `${siteConfig.name} | ${siteConfig.tagline}`;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | ${siteConfig.tagline}`,
+    default: defaultTitle,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  applicationName: siteConfig.name,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    locale: 'fa_IR',
+    siteName: siteConfig.name,
+    title: defaultTitle,
+    description: siteConfig.description,
+    url: '/',
+  },
+  twitter: {
+    card: 'summary',
+    title: defaultTitle,
+    description: siteConfig.description,
+  },
 };
 
 export const viewport: Viewport = {

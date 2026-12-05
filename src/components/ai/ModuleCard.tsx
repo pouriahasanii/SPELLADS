@@ -6,10 +6,10 @@ export function ModuleCard({ module, index }: { module: AiModule; index: number 
   return (
     <Reveal delay={index * 100} className='h-full'>
       <article className='group h-full rounded-3xl border border-line bg-elevated p-8 transition-colors duration-300 hover:border-accent/50'>
-        <p dir='ltr' className='ltr-isolate text-start font-mono text-xs tracking-[0.2em] text-accent'>
+        <p dir='ltr' className='ltr-isolate text-right font-mono text-xs tracking-[0.2em] text-accent'>
           {module.code}
         </p>
-        <h3 dir='ltr' className='ltr-isolate mt-2 text-start text-2xl font-bold'>
+        <h3 dir='ltr' className='ltr-isolate mt-2 text-right text-2xl font-bold'>
           {module.subtitle}
         </h3>
         <p className='mt-3 text-soft'>{module.summary}</p>
