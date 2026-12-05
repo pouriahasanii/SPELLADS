@@ -1,0 +1,24 @@
+:root {
+  color-scheme: dark;
+
+  --header-h: 4.5rem;
+
+  --color-bg: #0a0a0a;
+  --color-bg-elevated: #111111;
+  --color-fg: #ffffff;
+  --color-fg-soft: #e5e5e5;
+  --color-fg-muted: #888888;
+  --color-border: rgb(255 255 255 / 0.1);
+
+  /* TODO(phase-0): replace with the exact accent hex extracted from the source site CSS */
+  --accent: #ff5a1f;
+  --accent-contrast: #0a0a0a;
+
+  --container-max: 80rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 300ms;
+  --dur-flip: 600ms;
+}
