@@ -12,6 +12,11 @@ import {
   type PricingSelection,
 } from '@/data/pricing';
 
+/** مبلغ دلاری همیشه LTR ایزوله می‌شود تا نماد $ در متن فارسی جابه‌جا نشود. */
+function Money({ value }: { value: number }) {
+  return <bdi dir='ltr'>{formatUsd(value)}</bdi>;
+}
+
 function CheckIcon() {
   return (
     <svg
@@ -91,7 +96,7 @@ export function PricingConfigurator() {
           <div>
             <div className='flex items-center justify-between gap-4'>
               <label htmlFor={`${id}-screens`} className='font-semibold'>
-                صفحات اضافه (هر {screens.blockSize} صفحه: {formatUsd(screens.pricePerBlock)})
+                صفحات اضافه (هر {screens.blockSize} صفحه: <Money value={screens.pricePerBlock} />)
               </label>
               <span dir='ltr' className='ltr-isolate font-mono text-sm text-soft'>
                 +{extraScreens}
@@ -114,7 +119,7 @@ export function PricingConfigurator() {
           <div>
             <div className='flex items-center justify-between gap-4'>
               <label htmlFor={`${id}-animations`} className='font-semibold'>
-                انیمیشن (هر مورد: {formatUsd(animations.price)})
+                انیمیشن (هر مورد: <Money value={animations.price} />)
               </label>
               <span dir='ltr' className='ltr-isolate font-mono text-sm text-soft'>
                 {selection.animations}
@@ -139,7 +144,7 @@ export function PricingConfigurator() {
             className='flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-line p-4'
           >
             <span className='font-semibold'>
-              <BidiText>آنبوردینگ (On-boarding)</BidiText> — {formatUsd(onboarding.price)}
+              <BidiText>آنبوردینگ (On-boarding)</BidiText> — <Money value={onboarding.price} />
             </span>
             <input
               id={`${id}-onboarding`}

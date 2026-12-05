@@ -30,14 +30,14 @@ type Props = {
  *
  * نکته: این کامپوننت خودش position: relative دارد؛ برای قرار دادن absolute
  * آن را داخل یک wrapper بگذارید (به ResourcesBlock نگاه کنید).
- * cameraZ پیش‌فرض ۶ است تا کره‌ای با شعاع ۱٫۶ همراه با rim glow کامل داخل کادر جا شود.
+ * cameraZ پیش‌فرض ۵٫۵ است؛ کره‌ای با شعاع ۱٫۶ همراه با rim glow بدون برش داخل کادر جا می‌شود.
  */
 export function CanvasShell({
   children,
   fallback,
   label,
   className = '',
-  cameraZ = 6,
+  cameraZ = 5.5,
   fov = 40,
 }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
