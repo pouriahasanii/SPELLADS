@@ -2,6 +2,10 @@ import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Reveal } from '@/components/ui/Reveal';
 import { projects } from '@/data/home';
 
+// مخف‌شدن لایهٔ راهکارها فقط روی دستگاه‌های دارای hover و عرض ≥ md اعمال می‌شود؛
+// در تبلت/لمسی همیشه دیده می‌شود.
+const HOVER_MD = '[@media(hover:hover)_and_(min-width:48rem)]';
+
 export function Projects() {
   const [featured, ...others] = projects;
 
@@ -30,7 +34,12 @@ export function Projects() {
                 className='absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,var(--accent),transparent_60%)] opacity-25'
               />
               {featured.solutions ? (
-                <div className='absolute inset-0 overflow-y-auto bg-background/90 p-6 backdrop-blur transition-opacity duration-300 md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100'>
+                <div
+                  role='region'
+                  aria-label='راهکارها (Solutions)'
+                  tabIndex={0}
+                  className={`absolute inset-0 overflow-y-auto bg-background/90 p-6 backdrop-blur transition-opacity duration-300 ${HOVER_MD}:opacity-0 ${HOVER_MD}:group-focus-within:opacity-100 ${HOVER_MD}:group-hover:opacity-100`}
+                >
                   <h4 className='mb-4 font-bold'>راهکارها (Solutions)</h4>
                   <dl className='flex flex-col gap-4 text-sm'>
                     {featured.solutions.map((item) => (
